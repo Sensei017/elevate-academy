@@ -86,7 +86,7 @@ const features = [
 ];
 
 const faqs = [
-  { question: 'Which programmes does Elevate Academy offer?', answer: 'The demo website presents three programme areas: IIT JEE, NEET and Foundation for Classes 6–10. Replace these details with the academy’s confirmed batches and curriculum before publishing.' },
+  { question: 'Which programmes does Elevate Academy offer?',answer: "Elevate Academy offers specialised coaching for IIT JEE, NEET and Foundation programmes for students in Classes 6–10." },
   { question: 'How can I enquire about a programme?', answer: 'Use the enquiry form and select the programme you are interested in. The form prepares a WhatsApp message for the academy.' },
   { question: 'Can I speak with someone before choosing a programme?', answer: 'Yes. Submit an enquiry with “Not sure yet” selected, and the academy can help you understand the available options.' },
 ];
@@ -142,7 +142,9 @@ export default function Home() {
         <div className="hero-copy">
           <div className="eyebrow"><span className="eyebrow-line" /> LEARN WITH DIRECTION</div>
           <h1>Build the clarity.<br /><span>Earn the confidence.</span></h1>
-          <p className="hero-description">Thoughtful teaching, meaningful practice and personal guidance for students working towards their next big goal.</p>
+          <p className="hero-description">
+  Personalised coaching for IIT JEE, NEET and Foundation students, combining expert guidance, structured practice and individual attention.
+</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#courses">Explore programmes <Arrow diagonal /></a>
             <a className="button button-secondary" href="#approach">How we teach <Arrow /></a>
@@ -167,7 +169,25 @@ export default function Home() {
             <div className="course-top"><span className="course-number">{course.number} / 03</span><span className="course-symbol" aria-hidden="true">{course.icon}</span></div>
             <p className="course-tag">{course.tag}</p><h3>{course.title}</h3><p className="course-description">{course.description}</p>
             <div className="subject-list">{course.subjects.map((subject) => <span key={subject}>{subject}</span>)}</div>
-            <a className="course-link" href="#contact">Explore programme <Arrow diagonal /></a>
+            <a
+  className="course-link"
+  href="#contact"
+  onClick={() => {
+    const dropdown = document.querySelector<HTMLSelectElement>(
+      'select[name="interest"]'
+    );
+
+    if (dropdown) {
+      const option = Array.from(dropdown.options).find(
+        (item) => item.text.trim() === course.title.trim()
+      );
+
+      if (option) dropdown.value = option.value;
+    }
+  }}
+>
+  Explore programme <Arrow diagonal />
+</a>
             <div className="card-decoration" aria-hidden="true" />
           </article>)}
         </div>
